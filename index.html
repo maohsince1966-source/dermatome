@@ -1,0 +1,2511 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>🧍 デルマトーム・ASIA 28 マスター</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-light: #eff6ff;
+      --primary-border: #bfdbfe;
+
+      /* 髄節カラー */
+      --reg-c: #3b82f6;
+      --reg-c-bg: #eff6ff;
+      --reg-c-border: #93c5fd;
+
+      --reg-t: #10b981;
+      --reg-t-bg: #ecfdf5;
+      --reg-t-border: #6ee7b7;
+
+      --reg-l: #f59e0b;
+      --reg-l-bg: #fffbeb;
+      --reg-l-border: #fcd34d;
+
+      --reg-s: #8b5cf6;
+      --reg-s-bg: #f5f3ff;
+      --reg-s-border: #c4b5fd;
+
+      --success: #16a34a;
+      --success-light: #dcfce7;
+      --success-border: #86efac;
+
+      --danger: #dc2626;
+      --danger-light: #fee2e2;
+      --danger-border: #fca5a5;
+
+      --warning: #d97706;
+      --warning-light: #fef3c7;
+      --warning-border: #fcd34d;
+
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding: 14px 14px 20px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ==========================================
+       ヘッダー
+       ========================================== */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+
+    .header-title-wrap {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    h1 {
+      font-size: 1.15rem;
+      font-weight: 900;
+      margin: 0;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+    }
+
+    .header-sub {
+      font-size: 0.7rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .sound-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 7px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text);
+      flex-shrink: 0;
+      transition: background-color 0.15s;
+    }
+
+    .sound-btn:active {
+      background: #e2e8f0;
+    }
+
+    /* ==========================================
+       画面切替・共通UI
+       ========================================== */
+    .screen {
+      display: none;
+      flex-direction: column;
+      gap: 13px;
+      flex: 1;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    .section-card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+      border: 1px solid #e2e8f0;
+    }
+
+    .section-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--muted);
+      margin: 0 0 10px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .primary-btn {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      width: 100%;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.28);
+      transition: transform 0.1s, background-color 0.15s;
+    }
+
+    .primary-btn:active {
+      transform: scale(0.98);
+      background: var(--primary-dark);
+    }
+
+    .weak-btn {
+      background: var(--warning-light);
+      color: var(--warning);
+      border: 2px solid var(--warning);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      width: 100%;
+      transition: transform 0.1s;
+    }
+
+    .weak-btn:active {
+      transform: scale(0.98);
+    }
+
+    .secondary-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .secondary-btn:active {
+      background: #f1f5f9;
+    }
+
+    /* ==========================================
+       1段4等分タブナビゲーション
+       ========================================== */
+    .game-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      background: #e2e8f0;
+      padding: 4px;
+      border-radius: 14px;
+    }
+
+    .game-tab-btn {
+      background: transparent;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 2px;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.18s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .game-tab-btn.active {
+      background: var(--card);
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    .tab-icon {
+      font-size: 1rem;
+      line-height: 1.1;
+    }
+
+    .tab-label {
+      font-size: 0.65rem;
+      font-weight: 800;
+      white-space: nowrap;
+      letter-spacing: -0.02em;
+    }
+
+    .tab-panel {
+      display: none;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .tab-panel.active {
+      display: flex;
+    }
+
+    /* コース選択ボタン */
+    .mode-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .select-btn {
+      background: var(--bg);
+      border: 2px solid var(--border);
+      border-radius: 11px;
+      padding: 11px 12px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--text);
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.15s;
+    }
+
+    .select-btn.selected {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    .select-btn-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .select-btn .sub {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .select-btn.selected .sub {
+      color: var(--primary);
+    }
+
+    .record-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.71rem;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 9px;
+      background: #f1f5f9;
+      color: var(--muted);
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .record-pill.has-record {
+      background: #ffffff;
+      border: 1px solid var(--primary-border);
+      color: var(--text);
+    }
+
+    .mini-rank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 19px;
+      height: 19px;
+      border-radius: 5px;
+      font-size: 0.72rem;
+      font-weight: 900;
+    }
+
+    .rank-S { background: var(--warning-light); color: var(--warning); border: 1px solid var(--warning-border); }
+    .rank-A { background: var(--primary-light); color: var(--primary); border: 1px solid var(--primary-border); }
+    .rank-B { background: var(--success-light); color: var(--success); border: 1px solid var(--success-border); }
+
+    .intro-box {
+      background: var(--primary-light);
+      border: 1px solid var(--primary-border);
+      border-radius: 12px;
+      padding: 12px 13px;
+      font-size: 0.8rem;
+      color: #1e3a8a;
+      line-height: 1.55;
+    }
+
+    .best-record {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* 髄節バッジ共通 */
+    .region-badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+
+    .region-C { background: var(--reg-c-bg); color: #1d4ed8; border: 1px solid var(--reg-c-border); }
+    .region-T { background: var(--reg-t-bg); color: #047857; border: 1px solid var(--reg-t-border); }
+    .region-L { background: var(--reg-l-bg); color: #b45309; border: 1px solid var(--reg-l-border); }
+    .region-S { background: var(--reg-s-bg); color: #6d28d9; border: 1px solid var(--reg-s-border); }
+
+    /* ==========================================
+       共通ステータスバー・トースト・アニメーション
+       ========================================== */
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--card);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .combo-badge { color: var(--warning); }
+    .miss-badge { color: var(--danger); }
+
+    .hint-toast {
+      min-height: 58px;
+      background: var(--danger-light);
+      border: 1px solid var(--danger-border);
+      color: #991b1b;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.79rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      opacity: 0;
+      transition: opacity 0.2s;
+      line-height: 1.45;
+    }
+
+    .hint-toast.show {
+      opacity: 1;
+    }
+
+    .hint-toast.ok-toast {
+      background: var(--success-light);
+      border-color: var(--success-border);
+      color: #166534;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+
+    /* ==========================================
+       タブ①：⚡ スピード・マッチング プレイ画面
+       ========================================== */
+    .board {
+      display: grid;
+      grid-template-columns: 0.72fr 1.48fr;
+      gap: 9px;
+      flex: 1;
+      align-content: start;
+    }
+
+    .column {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .col-header {
+      font-size: 0.73rem;
+      text-align: center;
+      color: var(--muted);
+      font-weight: 800;
+    }
+
+    .match-card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 8px;
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 0.96rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform 0.1s, background-color 0.15s, border-color 0.15s, opacity 0.25s;
+      user-select: none;
+      word-break: break-word;
+      line-height: 1.3;
+    }
+
+    .match-card.answer-card {
+      font-size: 0.76rem;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .match-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      transform: scale(1.02);
+    }
+
+    .match-card.correct {
+      border-color: var(--success);
+      background: var(--success-light);
+      color: var(--success);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .match-card.wrong {
+      border-color: var(--danger);
+      background: var(--danger-light);
+      color: var(--danger);
+      animation: shake 0.35s;
+    }
+
+    /* ==========================================
+       タブ②：🧍 人体マップ タップクイズ
+       ========================================== */
+    .map-question-banner {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 13px 14px;
+      text-align: center;
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.25);
+    }
+
+    .map-q-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      opacity: 0.9;
+    }
+
+    .map-q-target {
+      font-size: 1.32rem;
+      font-weight: 900;
+      margin-top: 2px;
+      letter-spacing: 0.02em;
+    }
+
+    .body-svg-card {
+      background: var(--card);
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 10px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .body-svg-card svg {
+      width: 100%;
+      max-width: 310px;
+      height: auto;
+      display: block;
+      user-select: none;
+    }
+
+    .map-marker {
+      cursor: pointer;
+      transition: transform 0.12s;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .map-marker:hover {
+      transform: scale(1.15);
+    }
+
+    @keyframes markerPulse {
+      0%, 100% { r: 11; opacity: 0.35; }
+      50% { r: 15; opacity: 0.12; }
+    }
+
+    .marker-ring {
+      animation: markerPulse 1.5s infinite ease-in-out;
+    }
+
+    /* ==========================================
+       タブ③：🎯 国試ひっかけ 2択仕分け
+       ========================================== */
+    .question-stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 13px;
+    }
+
+    .prompt-card {
+      background: var(--card);
+      border: 2px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 22px 16px 26px;
+      min-height: 175px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
+      transition: background-color 0.16s, border-color 0.16s, transform 0.16s;
+    }
+
+    .prompt-card.flash-ok {
+      background: var(--success-light);
+      border-color: var(--success);
+      transform: scale(1.02);
+    }
+
+    .prompt-card.flash-ng {
+      background: var(--danger-light);
+      border-color: var(--danger);
+      animation: shake 0.36s;
+    }
+
+    .category-pill {
+      display: inline-block;
+      background: #f1f5f9;
+      color: var(--muted);
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .prompt-text {
+      font-size: 1.06rem;
+      font-weight: 900;
+      color: var(--text);
+      line-height: 1.5;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
+    .choice-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .choice-btn {
+      border-radius: 15px;
+      padding: 15px 10px;
+      min-height: 92px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: transform 0.1s, background-color 0.15s;
+      user-select: none;
+      text-align: center;
+    }
+
+    .choice-btn:active {
+      transform: scale(0.96);
+    }
+
+    .choice-btn.trick-left {
+      background: var(--primary-light);
+      border: 2px solid var(--primary);
+      color: var(--primary-dark);
+      box-shadow: 0 3px 8px rgba(37, 99, 235, 0.14);
+    }
+
+    .choice-btn.trick-right {
+      background: #f0f9ff;
+      border: 2px solid #0284c7;
+      color: #0369a1;
+      box-shadow: 0 3px 8px rgba(2, 132, 199, 0.14);
+    }
+
+    .choice-main {
+      font-size: 0.9rem;
+      font-weight: 900;
+      line-height: 1.35;
+    }
+
+    .choice-sub {
+      font-size: 0.69rem;
+      font-weight: 700;
+      opacity: 0.8;
+    }
+
+    .key-guide {
+      text-align: center;
+      font-size: 0.7rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* ==========================================
+       タブ④：📖 ASIA 28図鑑（チートシート）
+       ========================================== */
+    .view-toggle-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #e2e8f0;
+      padding: 4px;
+      border-radius: 12px;
+      width: 100%;
+      margin-bottom: 8px;
+    }
+
+    .view-toggle-btn {
+      background: transparent;
+      border: none;
+      border-radius: 9px;
+      padding: 8px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .view-toggle-btn.active {
+      background: var(--card);
+      color: var(--primary);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.1);
+    }
+
+    .atlas-legend {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .atlas-detail-box {
+      width: 100%;
+      background: #f8fafc;
+      border: 1.5px solid var(--primary-border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 8px;
+      font-size: 0.81rem;
+      line-height: 1.5;
+    }
+
+    .atlas-detail-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .atlas-detail-level {
+      font-size: 1.12rem;
+      font-weight: 900;
+      color: var(--text);
+    }
+
+    .rules-box {
+      background: var(--primary-light);
+      border: 1px solid var(--primary-border);
+      border-radius: 12px;
+      padding: 12px 13px;
+      font-size: 0.78rem;
+      color: #1e3a8a;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      line-height: 1.5;
+    }
+
+    .rules-box strong {
+      color: var(--primary-dark);
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+      font-family: inherit;
+      background: var(--bg);
+      color: var(--text);
+      margin-bottom: 8px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      background: #ffffff;
+    }
+
+    .filter-chips {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .filter-chip {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 20px;
+      padding: 5px 10px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .filter-chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .cheat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .cheat-item {
+      background: var(--card);
+      border: 1px solid #e2e8f0;
+      border-radius: 11px;
+      padding: 10px 11px;
+      font-size: 0.78rem;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .cheat-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cheat-level {
+      font-size: 0.96rem;
+      font-weight: 900;
+      color: var(--text);
+    }
+
+    .cheat-hint {
+      background: #f8fafc;
+      border-left: 3px solid var(--primary);
+      padding: 4px 8px;
+      border-radius: 0 7px 7px 0;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #334155;
+      margin-top: 2px;
+    }
+
+    /* ==========================================
+       共通リザルト画面
+       ========================================== */
+    .result-hero {
+      text-align: center;
+      padding: 16px;
+      background: var(--card);
+      border-radius: 14px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+    }
+
+    .new-record-badge {
+      display: inline-block;
+      background: var(--warning-light);
+      color: var(--warning);
+      border: 1px solid var(--warning-border);
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 3px 11px;
+      border-radius: 20px;
+      margin-bottom: 6px;
+    }
+
+    .rank-badge {
+      display: inline-block;
+      font-size: 2.9rem;
+      font-weight: 900;
+      line-height: 1.05;
+      margin: 4px 0;
+    }
+
+    .rank-badge.S { color: #d97706; }
+    .rank-badge.A { color: #2563eb; }
+    .rank-badge.B { color: #16a34a; }
+
+    .stats-row {
+      display: flex;
+      justify-content: space-around;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid #f1f5f9;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .stats-row strong {
+      display: block;
+      font-size: 1rem;
+      color: var(--text);
+      margin-top: 2px;
+    }
+
+    .topic-box {
+      background: var(--primary-light);
+      border: 2px dashed var(--primary);
+      border-radius: 14px;
+      padding: 13px;
+    }
+
+    .topic-label {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 5px;
+    }
+
+    .topic-target {
+      font-size: 0.98rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      line-height: 1.45;
+    }
+
+    .toggle-answer-btn {
+      background: #ffffff;
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    .topic-answer {
+      display: none;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--primary-border);
+      font-size: 0.8rem;
+      line-height: 1.55;
+    }
+
+    .topic-answer.open {
+      display: block;
+    }
+
+    .review-item {
+      border-bottom: 1px solid #e2e8f0;
+      padding: 9px 0;
+      font-size: 0.79rem;
+      line-height: 1.5;
+    }
+
+    .review-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .review-name {
+      font-weight: 900;
+      font-size: 0.88rem;
+      color: var(--danger);
+      margin-bottom: 2px;
+    }
+
+    .perfect-box {
+      background: var(--success-light);
+      border: 1px solid var(--success-border);
+      color: #166534;
+      border-radius: 12px;
+      padding: 13px;
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px 12px 10px;
+      color: #64748b;
+      font-size: 12px;
+      letter-spacing: 0.03em;
+      margin-top: auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 共通ヘッダー -->
+    <header>
+      <div class="header-title-wrap">
+        <h1>🧍 デルマトーム・ASIA 28 マスター</h1>
+        <span class="header-sub">OT 解剖学・神経学（ISNCSCI 28感覚キーポイント準拠）</span>
+      </div>
+      <button id="soundToggle" class="sound-btn" type="button">🔊 音 ON</button>
+    </header>
+
+    <!-- ==========================================
+         1. トップ画面（1段4等分タブ構成）
+         ========================================== -->
+    <section id="startScreen" class="screen active">
+      <nav class="game-tabs" aria-label="学習モード切替">
+        <button id="tabMatchBtn" class="game-tab-btn active" type="button">
+          <span class="tab-icon">⚡</span>
+          <span class="tab-label">マッチング</span>
+        </button>
+        <button id="tabMapBtn" class="game-tab-btn" type="button">
+          <span class="tab-icon">🧍</span>
+          <span class="tab-label">人体マップ</span>
+        </button>
+        <button id="tabTrickBtn" class="game-tab-btn" type="button">
+          <span class="tab-icon">🎯</span>
+          <span class="tab-label">国試ひっかけ</span>
+        </button>
+        <button id="tabAtlasBtn" class="game-tab-btn" type="button">
+          <span class="tab-icon">📖</span>
+          <span class="tab-label">ASIA 28図鑑</span>
+        </button>
+      </nav>
+
+      <!-- タブ①：⚡ マッチング -->
+      <div id="panelMatch" class="tab-panel active">
+        <div class="section-card">
+          <p class="section-title">コースを選ぶ（ASIA 28感覚キーポイント）</p>
+          <div id="matchCourseList" class="mode-list"></div>
+        </div>
+
+        <button id="startMatchBtn" class="primary-btn" type="button">マッチングをスタート！</button>
+        <button id="weakMatchBtn" class="weak-btn" type="button" style="display:none;">
+          🔥 弱点だけ復習（<span id="weakMatchCount">0</span>問）
+        </button>
+        <div id="matchBestText" class="best-record"></div>
+      </div>
+
+      <!-- タブ②：🧍 人体マップ（視覚タップクイズ） -->
+      <div id="panelMap" class="tab-panel">
+        <div class="section-card">
+          <p class="section-title">マップコースを選ぶ</p>
+          <div id="mapCourseList" class="mode-list"></div>
+        </div>
+
+        <div class="intro-box">
+          画面上に出題された<strong>髄節（例：T10）</strong>に対応する身体の位置を、SVG人体図上の<strong>マーカー（●）</strong>から直接タップして当てよう！
+        </div>
+
+        <button id="startMapBtn" class="primary-btn" type="button">人体マップクイズを開始！</button>
+        <div id="mapBestText" class="best-record"></div>
+      </div>
+
+      <!-- タブ③：🎯 国試ひっかけ（全12問・2択仕分け） -->
+      <div id="panelTrick" class="tab-panel">
+        <div class="section-card">
+          <p class="section-title">🎯 国試ひっかけ 2択特訓（全12問）</p>
+          <div class="intro-box">
+            <strong>「デルマトーム vs 末梢神経」「C1の例外」「体幹の鉄板数値（T4・T6・T10・T12）」「ASIAの2種類の感覚検査・仙髄温存」</strong>など、国試で狙われる12問を左右シャッフルの2択で特訓します！
+          </div>
+        </div>
+
+        <button id="startTrickBtn" class="primary-btn" type="button">国試ひっかけ12問に挑戦！</button>
+        <div id="trickBestText" class="best-record"></div>
+      </div>
+
+      <!-- タブ④：📖 ASIA 28図鑑（チートシート） -->
+      <div id="panelAtlas" class="tab-panel">
+        <div class="body-svg-card">
+          <div class="view-toggle-row">
+            <button id="atlasFrontBtn" class="view-toggle-btn active" type="button">前面ビュー（24点）</button>
+            <button id="atlasBackBtn" class="view-toggle-btn" type="button">後面ビュー（4点）</button>
+          </div>
+
+          <div class="atlas-legend">
+            <span class="region-badge region-C">頸髄 C</span>
+            <span class="region-badge region-T">胸髄 T</span>
+            <span class="region-badge region-L">腰髄 L</span>
+            <span class="region-badge region-S">仙髄 S</span>
+          </div>
+
+          <svg id="atlasSvg" viewBox="0 0 260 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ASIA 28感覚キーポイント人体図"></svg>
+
+          <div id="atlasDetailBox" class="atlas-detail-box"></div>
+        </div>
+
+        <div class="section-card" style="padding: 13px;">
+          <p class="section-title">🔥 国試＆ASIA 4大ルール</p>
+          <div class="rules-box">
+            <div><strong>① C1にはデルマトームがない！：</strong>感覚キーポイントは後頭部の<strong>C2</strong>から始まり、肛門周囲の<strong>S4-5</strong>まで計28点（左右各28点）。</div>
+            <div><strong>② 体幹の鉄板ランドマーク：</strong><strong>T4＝乳頭</strong>、<strong>T6＝剣状突起</strong>、<strong>T10＝臍（へそ）</strong>、<strong>T12＝鼠径靭帯の中点</strong>。</div>
+            <div><strong>③ 手と足の3点セット：</strong>手は<strong>C6＝母指・C7＝中指・C8＝小指</strong>。足は<strong>L4＝内果・L5＝足背(第3MTP)・S1＝踵骨外側面</strong>。</div>
+            <div><strong>④ ASIA感覚検査と仙髄温存：</strong>評価は<strong>軽触覚</strong>と<strong>痛覚（ピンプリック）</strong>の2種（0〜2点）。<strong>S4-5（肛門周囲）</strong>の感覚が残存すれば不全損傷（仙髄温存）。</div>
+          </div>
+        </div>
+
+        <div class="section-card" style="padding: 13px;">
+          <p class="section-title">
+            <span>📋 ASIA 28キーポイント完全一覧</span>
+            <span id="atlasListCount" style="color:var(--primary);">28項目</span>
+          </p>
+          <input id="atlasSearch" class="search-input" type="search" placeholder="キーワード検索（例：T10、内果、乳頭、母指…）">
+          <div id="atlasFilterChips" class="filter-chips"></div>
+          <div id="atlasCheatList" class="cheat-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         2. プレイ画面（タブ①：⚡ マッチング）
+         ========================================== -->
+    <section id="matchPlayScreen" class="screen">
+      <div class="status-bar">
+        <span>⏱ <span id="matchTimer">0.0</span>秒</span>
+        <span>残り <span id="matchRemaining">0</span>ペア</span>
+        <span class="combo-badge">🔥 <span id="matchCombo">0</span>連続</span>
+      </div>
+
+      <div class="board">
+        <div class="column">
+          <div class="col-header">髄節</div>
+          <div id="matchLeftCol" class="column"></div>
+        </div>
+        <div class="column">
+          <div class="col-header">ASIAキーポイント部位</div>
+          <div id="matchRightCol" class="column"></div>
+        </div>
+      </div>
+
+      <div id="matchHintToast" class="hint-toast"></div>
+      <button id="quitMatchBtn" class="secondary-btn" type="button">タイトルに戻る</button>
+    </section>
+
+    <!-- ==========================================
+         3. プレイ画面（タブ②：🧍 人体マップ）
+         ========================================== -->
+    <section id="mapPlayScreen" class="screen">
+      <div class="status-bar">
+        <span>⏱ <span id="mapTimer">0.0</span>秒</span>
+        <span>進捗 <span id="mapProgress">1 / 11</span></span>
+        <span class="miss-badge">ミス <span id="mapMiss">0</span>回</span>
+      </div>
+
+      <div class="map-question-banner">
+        <div class="map-q-label">【問題】この髄節のキーポイントを人体図からタップ！</div>
+        <div id="mapTargetText" class="map-q-target">T10 はどこ？</div>
+      </div>
+
+      <div class="body-svg-card">
+        <svg id="quizMapSvg" viewBox="0 0 260 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="デルマトームタップクイズ人体図"></svg>
+      </div>
+
+      <div id="mapHintToast" class="hint-toast"></div>
+      <button id="quitMapBtn" class="secondary-btn" type="button">タイトルに戻る</button>
+    </section>
+
+    <!-- ==========================================
+         4. プレイ画面（タブ③：🎯 国試ひっかけ）
+         ========================================== -->
+    <section id="trickPlayScreen" class="screen">
+      <div class="status-bar">
+        <span>⏱ <span id="trickTimer">0.0</span>秒</span>
+        <span>残り <span id="trickRemain">12/12</span></span>
+        <span class="combo-badge">🔥 <span id="trickCombo">0</span>連続</span>
+      </div>
+
+      <div class="question-stage">
+        <div id="trickPromptCard" class="prompt-card">
+          <span id="trickCatPill" class="category-pill">国試ひっかけ</span>
+          <div id="trickPromptText" class="prompt-text">問題文</div>
+        </div>
+
+        <div class="choice-row">
+          <button id="trickBtnLeft" class="choice-btn trick-left" type="button">
+            <span id="trickBtnLeftMain" class="choice-main">選択肢A</span>
+            <span class="choice-sub">← キーで選択</span>
+          </button>
+          <button id="trickBtnRight" class="choice-btn trick-right" type="button">
+            <span id="trickBtnRightMain" class="choice-main">選択肢B</span>
+            <span class="choice-sub">→ キーで選択</span>
+          </button>
+        </div>
+        <div class="key-guide">PCはキーボードの「←」「→」キーでも操作できます</div>
+      </div>
+
+      <div id="trickHintToast" class="hint-toast"></div>
+      <button id="quitTrickBtn" class="secondary-btn" type="button">タイトルに戻る</button>
+    </section>
+
+    <!-- ==========================================
+         5. 共通リザルト画面
+         ========================================== -->
+    <section id="resultScreen" class="screen">
+      <div class="result-hero">
+        <div id="newRecordBadge" class="new-record-badge" style="display:none;">🎉 ベストタイム更新！</div>
+        <div style="font-size:0.8rem; font-weight:700; color:var(--muted);">クリアランク</div>
+        <div id="rankBadge" class="rank-badge S">S</div>
+        <div id="resultSub" style="font-size:0.84rem; font-weight:800;"></div>
+        <div class="stats-row">
+          <div>クリアタイム<strong id="finalTime">0.0秒</strong></div>
+          <div>ミス回数<strong id="finalMiss">0回</strong></div>
+          <div><span id="finalThirdLabel">最大連続</span><strong id="finalThirdValue">0回</strong></div>
+        </div>
+      </div>
+
+      <div class="topic-box">
+        <div class="topic-label">👥 グループ学習「ひとこと解説お題」</div>
+        <div id="topicTarget" class="topic-target"></div>
+        <button id="toggleTopicAnswer" class="toggle-answer-btn" type="button">解答・ヒントを見る</button>
+        <div id="topicAnswer" class="topic-answer"></div>
+      </div>
+
+      <div class="section-card">
+        <p id="reviewSectionTitle" class="section-title">今回ミスした項目</p>
+        <div id="reviewList"></div>
+      </div>
+
+      <button id="retryBtn" class="primary-btn" type="button">もう一度チャレンジ（リベンジ）</button>
+      <button id="backHomeBtn" class="secondary-btn" type="button">タイトルに戻る</button>
+    </section>
+
+    <!-- フッター -->
+    <footer>&copy;Created by Shunsuke Usui</footer>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * 1. ASIA（ISNCSCI）28感覚キーポイント マスターデータ
+     * =========================================================================
+     */
+    const ASIA_POINTS = [
+      { id: "C2",   level: "C2",   region: "C", view: "back",  site: "外後頭隆起の1cm外側（後頭部）", short: "後頭部", hint: "C1にはデルマトームがない！感覚評価は後頭部のC2からスタート。", x: 118, y: 36 },
+      { id: "C3",   level: "C3",   region: "C", view: "front", site: "鎖骨上窩（鎖骨中線上）", short: "鎖骨上窩", hint: "首の付け根・鎖骨のすぐ上のくぼみ（鎖骨上窩）がC3。", x: 112, y: 80 },
+      { id: "C4",   level: "C4",   region: "C", view: "front", site: "肩鎖関節の上部（肩のてっぺん）", short: "肩のてっぺん", hint: "肩のてっぺん（肩鎖関節の上）がC4。横隔神経(C3-5)ともリンク！", x: 84,  y: 86 },
+      { id: "C5",   level: "C5",   region: "C", view: "front", site: "肘窩の外側（橈側）", short: "肘の外側", hint: "肘の親指側（外側）がC5。肘屈筋（上腕二頭筋）のキーマッスルもC5！", x: 56,  y: 158 },
+      { id: "C6",   level: "C6",   region: "C", view: "front", site: "母指の近位指節骨背側面（親指）", short: "親指", hint: "手は親指から『C6(親)・C7(中)・C8(小)』！6＝親指を立ててOKサイン。", x: 25,  y: 222 },
+      { id: "C7",   level: "C7",   region: "C", view: "front", site: "中指の近位指節骨背側面（中指）", short: "中指", hint: "真ん中の中指がC7！肘伸展（上腕三頭筋）のキーマッスルもC7。", x: 38,  y: 238 },
+      { id: "C8",   level: "C8",   region: "C", view: "front", site: "小指の近位指節骨背側面（小指）", short: "小指", hint: "小指は髄節ではC8！（末梢神経の『尺骨神経』と混同注意）", x: 54,  y: 228 },
+      { id: "T1",   level: "T1",   region: "T", view: "front", site: "肘窩の内側（尺側・内側上顆の近位）", short: "肘の内側", hint: "肘の外側がC5、内側（小指側）がT1と対で覚えよう！", x: 74,  y: 162 },
+      { id: "T2",   level: "T2",   region: "T", view: "front", site: "腋窩の頂点（わきの下）", short: "わきの下", hint: "わきの下（腋窩の頂点）がT2。ここから体幹の胸髄ゾーンへ。", x: 88,  y: 112 },
+      { id: "T3",   level: "T3",   region: "T", view: "front", site: "第3肋間（鎖骨中線上）", short: "第3肋間", hint: "鎖骨中線上で第3肋間がT3。T4（乳頭）の1つ上。", x: 112, y: 110 },
+      { id: "T4",   level: "T4",   region: "T", view: "front", site: "第4肋間・乳頭線（鎖骨中線上）", short: "乳頭レベル", hint: "超鉄板！『T4＝乳頭（ちくび）』。国試最頻出ランドマーク！", x: 108, y: 125 },
+      { id: "T5",   level: "T5",   region: "T", view: "front", site: "第5肋間（T4とT6の中間）", short: "第5肋間", hint: "T4（乳頭）とT6（剣状突起）のちょうど中間がT5。", x: 118, y: 138 },
+      { id: "T6",   level: "T6",   region: "T", view: "front", site: "第6肋間・剣状突起レベル（鎖骨中線上）", short: "剣状突起", hint: "みぞおちの骨『剣状突起』の高さがT6！", x: 108, y: 151 },
+      { id: "T7",   level: "T7",   region: "T", view: "front", site: "第7肋間（T6とT8の中間）", short: "第7肋間", hint: "T6（剣状突起）とT8の中間がT7。", x: 118, y: 163 },
+      { id: "T8",   level: "T8",   region: "T", view: "front", site: "第8肋間（T6とT10の中間）", short: "第8肋間", hint: "T6（剣状突起）とT10（臍）のちょうど真ん中がT8。", x: 108, y: 175 },
+      { id: "T9",   level: "T9",   region: "T", view: "front", site: "第9肋間（T8とT10の中間）", short: "第9肋間", hint: "T8とT10（臍）の中間がT9。", x: 118, y: 187 },
+      { id: "T10",  level: "T10",  region: "T", view: "front", site: "第10肋間・臍（へそ）レベル", short: "臍（へそ）", hint: "超鉄板！『T10＝臍（おへそ）』。語呂『へそ天（10）』！", x: 108, y: 199 },
+      { id: "T11",  level: "T11",  region: "T", view: "front", site: "第11肋間（T10とT12の中間）", short: "第11肋間", hint: "T10（臍）とT12（鼠径靭帯）の中間がT11。", x: 118, y: 212 },
+      { id: "T12",  level: "T12",  region: "T", view: "front", site: "鼠径靭帯の中点", short: "鼠径靭帯", hint: "パンツのライン・鼠径靭帯の中点がT12！", x: 106, y: 226 },
+      { id: "L1",   level: "L1",   region: "L", view: "front", site: "T12とL2の中間点（大腿前面上部）", short: "大腿前面上部", hint: "T12（鼠径靭帯）とL2（大腿中央）の中間がL1。", x: 104, y: 248 },
+      { id: "L2",   level: "L2",   region: "L", view: "front", site: "大腿前内側の中央", short: "大腿中央", hint: "太ももの前内側の中央がL2。股関節屈筋（腸腰筋）もL2！", x: 106, y: 274 },
+      { id: "L3",   level: "L3",   region: "L", view: "front", site: "大腿骨内側上顆（膝の内側）", short: "膝の内側", hint: "膝の内側（大腿骨内側上顆）がL3。膝伸展（大腿四頭筋）もL3！", x: 112, y: 312 },
+      { id: "L4",   level: "L4",   region: "L", view: "front", site: "内果（足関節の内くるぶし）", short: "内くるぶし", hint: "内くるぶし（内果）がL4！足背屈（前脛骨筋）もL4。", x: 114, y: 392 },
+      { id: "L5",   level: "L5",   region: "L", view: "front", site: "第3中足趾節（MTP）関節の背側面（足背中央）", short: "足背中央", hint: "足の甲の真ん中（第3MTP関節背側）がL5！長母趾伸筋もL5。", x: 98,  y: 416 },
+      { id: "S1",   level: "S1",   region: "S", view: "front", site: "踵骨の外側面（足部外側縁・外果下方）", short: "足の外側縁", hint: "足の外側（踵骨外側面・小趾側）がS1！足底屈（下腿三頭筋）もS1。", x: 78,  y: 406 },
+      { id: "S2",   level: "S2",   region: "S", view: "back",  site: "膝窩の中央（ひざの裏）", short: "ひざの裏", hint: "ひざの裏（膝窩の中央）がS2。後面ビューの代表ポイント！", x: 102, y: 316 },
+      { id: "S3",   level: "S3",   region: "S", view: "back",  site: "坐骨結節・臀溝（おしりの下縁）", short: "坐骨結節", hint: "おしりの下縁（坐骨結節・臀溝）がS3。", x: 108, y: 236 },
+      { id: "S4-5", level: "S4-5", region: "S", view: "back",  site: "肛門周囲（皮膚粘膜移行部から1cm以内）", short: "肛門周囲", hint: "肛門周囲がS4-5！ここが残存していれば『仙髄温存（不全損傷）』。", x: 130, y: 222 }
+    ];
+
+    const POINT_MAP = Object.fromEntries(ASIA_POINTS.map(p => [p.id, p]));
+
+    const LANDMARK_12_IDS = ["C6", "C7", "C8", "T4", "T6", "T10", "T12", "L3", "L4", "L5", "S1", "S4-5"];
+    const MAP_LANDMARK_FRONT_IDS = ["C6", "C7", "C8", "T4", "T6", "T10", "T12", "L3", "L4", "L5", "S1"];
+    const MAP_ASIA_FRONT_16_IDS = ["C3", "C4", "C5", "C6", "C7", "C8", "T1", "T2", "T4", "T6", "T10", "T12", "L3", "L4", "L5", "S1"];
+    const MAP_ASIA_BACK_4_IDS = ["C2", "S2", "S3", "S4-5"];
+
+    // タブ③：国試ひっかけ（全12問・2択仕分け）
+    const TRICK_QUESTIONS = [
+      {
+        id: "tk01", category: "デルマトームの例外",
+        text: "脊髄神経のうち、デルマトーム（皮膚分節）が存在しない髄節は？",
+        correct: "C1（第1頸神経）",
+        wrong: "C2（第2頸神経）",
+        hint: "C1は後根を欠くことが多く、デルマトームが存在しない！ASIA評価も後頭部のC2から始まる。"
+      },
+      {
+        id: "tk02", category: "体幹ランドマーク",
+        text: "乳頭線（第4肋間・鎖骨中線上）に対応するデルマトームは？",
+        correct: "T4",
+        wrong: "T6",
+        hint: "T4＝乳頭、T6＝剣状突起、T10＝臍（へそ）、T12＝鼠径靭帯の中点！"
+      },
+      {
+        id: "tk03", category: "体幹ランドマーク",
+        text: "剣状突起レベル（第6肋間）に対応するデルマトームは？",
+        correct: "T6",
+        wrong: "T4",
+        hint: "みぞおちの剣状突起はT6。乳頭(T4)と臍(T10)の間にある。"
+      },
+      {
+        id: "tk04", category: "体幹ランドマーク",
+        text: "臍（へそ）のレベルに対応するデルマトームは？",
+        correct: "T10",
+        wrong: "T12",
+        hint: "語呂『へそ天（10）』＝T10！T12はさらに下の鼠径靭帯の中点。"
+      },
+      {
+        id: "tk05", category: "体幹ランドマーク",
+        text: "鼠径靭帯の中点に対応するデルマトームは？",
+        correct: "T12",
+        wrong: "L2",
+        hint: "鼠径靭帯の中点はT12。L2は大腿前内側の中央。"
+      },
+      {
+        id: "tk06", category: "手指の髄節",
+        text: "手部のASIA感覚キーポイントで「中指」に対応するのは？",
+        correct: "C7",
+        wrong: "C6",
+        hint: "親指から順に『C6＝母指・C7＝中指・C8＝小指』！"
+      },
+      {
+        id: "tk07", category: "髄節 vs 末梢神経",
+        text: "小指の感覚障害。「デルマトーム（髄節）」と「末梢神経」の正しい組合せは？",
+        correct: "髄節：C8 ／ 末梢：尺骨神経",
+        wrong: "髄節：C6 ／ 末梢：正中神経",
+        hint: "小指は髄節ではC8、末梢神経では尺骨神経！C6・正中神経は母指側。"
+      },
+      {
+        id: "tk08", category: "足部の3点セット",
+        text: "足関節の「内果（内くるぶし）」に対応するデルマトームは？",
+        correct: "L4",
+        wrong: "S1",
+        hint: "足部は『L4＝内果・L5＝足背(第3MTP)・S1＝踵骨外側面』の3点セットで暗記！"
+      },
+      {
+        id: "tk09", category: "足部の3点セット",
+        text: "「第3中足趾節（MTP）関節の背側面（足背中央）」に対応する髄節は？",
+        correct: "L5",
+        wrong: "L4",
+        hint: "足の甲の真ん中（第3MTP背側）がL5。内果がL4、足の外側縁がS1。"
+      },
+      {
+        id: "tk10", category: "後面キーポイント",
+        text: "ひざの裏（膝窩の中央）に対応するASIA感覚キーポイントは？",
+        correct: "S2",
+        wrong: "L3",
+        hint: "膝の内側（前面）がL3、ひざの裏（後面・膝窩中央）がS2！"
+      },
+      {
+        id: "tk11", category: "ASIA評価ルール",
+        text: "ASIA（ISNCSCI）の感覚検査で評価する2種類の感覚は？",
+        correct: "軽触覚 と 痛覚（ピンプリック）",
+        wrong: "振動覚 と 位置覚（深部感覚）",
+        hint: "ASIAの28キーポイント評価は『軽触覚』と『痛覚（ピンプリック）』の2種類を0〜2点で採点する！"
+      },
+      {
+        id: "tk12", category: "ASIA 仙髄温存",
+        text: "脊髄損傷で「仙髄温存（不全損傷）」の有無を判定する最重要の感覚部位は？",
+        correct: "S4-5（肛門周囲）",
+        wrong: "S1（踵骨外側面）",
+        hint: "最下位のS4-5（肛門周囲の感覚または深部肛門圧覚・随意肛門収縮）が残存すれば不全損傷！"
+      }
+    ];
+
+    // グループ学習「ひとこと解説お題」（5種ランダム）
+    const GROUP_TOPICS = [
+      {
+        title: "自分の手と体幹を指差しながら、C6・C7・C8・T4・T10を1分で班のメンバーに説明しよう！",
+        answer: "<strong>C6＝親指、C7＝中指、C8＝小指</strong>（近位指節骨背側面）。体幹は<strong>T4＝乳頭線、T10＝臍（へそ）</strong>。自分の体で位置を指すと一発で定着します！"
+      },
+      {
+        title: "自分の足を見ながら、L4・L5・S1の3つのキーポイントの位置関係を1分で説明しよう！",
+        answer: "内側から外側へ順に<strong>L4＝内果（内くるぶし） → L5＝足背中央（第3MTP関節背側） → S1＝踵骨外側面（足の外側縁）</strong>と並んでいます。"
+      },
+      {
+        title: "「C1にはデルマトームがない」ことと、後面ビューの4点（C2・S2・S3・S4-5）を1分で説明しよう！",
+        answer: "C1は感覚枝を欠くため<strong>C2（外後頭隆起の1cm外側）</strong>から始まります。後面の残り3点はすべて仙髄で、<strong>S2＝膝窩中央、S3＝坐骨結節、S4-5＝肛門周囲</strong>です。"
+      },
+      {
+        title: "脊髄損傷の評価で「S4-5（仙髄温存）」がなぜ重要なのか、1分で説明しよう！",
+        answer: "ASIA（ISNCSCI）では、最下位髄節である<strong>S4-5（肛門周囲の軽触覚・痛覚、深部肛門圧覚、随意肛門収縮）</strong>のいずれかが残存していれば<strong>不全損傷（完全麻痺ではない）</strong>と判定されるため、予後予測に極めて重要です。"
+      },
+      {
+        title: "肘の内側と外側（C5 vs T1）や、小指の感覚（C8 vs 尺骨神経）の違いを1分で説明しよう！",
+        answer: "肘窩の<strong>外側（橈側）がC5、内側（尺側）がT1</strong>です。また小指の感覚は、脊髄レベル（デルマトーム）では<strong>C8</strong>、末梢神経レベルでは<strong>尺骨神経</strong>と区別して整理します。"
+      }
+    ];
+
+    /**
+     * =========================================================================
+     * 2. ストレージ・Web Audio API・ユーティリティ
+     * =========================================================================
+     */
+    const STORAGE_KEY = "ot_dermatome_master_v1";
+    const RANK_WEIGHT = { S: 3, A: 2, B: 1 };
+
+    let soundOn = true;
+    let audioCtx = null;
+
+    function playSound(type) {
+      if (!soundOn) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+        const now = audioCtx.currentTime;
+        const tone = (freq, dur, wave, vol, delay = 0) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = wave;
+          osc.frequency.setValueAtTime(freq, now + delay);
+          gain.gain.setValueAtTime(vol, now + delay);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + delay + dur);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + delay);
+          osc.stop(now + delay + dur);
+        };
+
+        if (type === "tap") {
+          tone(540, 0.05, "sine", 0.06);
+        } else if (type === "ok") {
+          tone(660, 0.09, "sine", 0.12, 0);
+          tone(990, 0.14, "sine", 0.12, 0.06);
+        } else if (type === "ng") {
+          tone(210, 0.15, "sawtooth", 0.1, 0);
+          tone(160, 0.2, "sawtooth", 0.1, 0.09);
+        } else if (type === "clear") {
+          tone(523.25, 0.11, "sine", 0.12, 0);
+          tone(659.25, 0.11, "sine", 0.12, 0.09);
+          tone(783.99, 0.11, "sine", 0.12, 0.18);
+          tone(1046.5, 0.34, "sine", 0.14, 0.27);
+        }
+      } catch (e) {}
+    }
+
+    function loadStorage() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+        return {
+          records: (raw.records && typeof raw.records === "object") ? raw.records : {},
+          weakIds: Array.isArray(raw.weakIds) ? raw.weakIds : []
+        };
+      } catch (e) {
+        return { records: {}, weakIds: [] };
+      }
+    }
+
+    function saveStorage(data) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          records: data.records,
+          weakIds: [...new Set(data.weakIds)]
+        }));
+      } catch (e) {}
+    }
+
+    function saveCourseRecord(key, sec, rank) {
+      const st = loadStorage();
+      const prev = st.records[key];
+      let isNewBest = false;
+      if (!prev) {
+        st.records[key] = { bestTime: sec, bestRank: rank };
+        isNewBest = true;
+      } else {
+        if (sec < prev.bestTime) {
+          prev.bestTime = sec;
+          isNewBest = true;
+        }
+        if ((RANK_WEIGHT[rank] || 0) > (RANK_WEIGHT[prev.bestRank] || 0)) {
+          prev.bestRank = rank;
+        }
+      }
+      saveStorage(st);
+      return isNewBest;
+    }
+
+    function getWeakIds() {
+      const valid = new Set(ASIA_POINTS.map(p => p.id));
+      return loadStorage().weakIds.filter(id => valid.has(id));
+    }
+
+    function addWeakId(id) {
+      const st = loadStorage();
+      if (!st.weakIds.includes(id)) {
+        st.weakIds.push(id);
+        saveStorage(st);
+      }
+    }
+
+    function removeWeakId(id) {
+      const st = loadStorage();
+      st.weakIds = st.weakIds.filter(x => x !== id);
+      saveStorage(st);
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function calcRank(misses) {
+      if (misses === 0) return "S";
+      if (misses <= 2) return "A";
+      return "B";
+    }
+
+    function getRegionColor(region) {
+      if (region === "C") return "#3b82f6";
+      if (region === "T") return "#10b981";
+      if (region === "L") return "#f59e0b";
+      return "#8b5cf6";
+    }
+
+    function getRegionName(region) {
+      if (region === "C") return "頸髄 C";
+      if (region === "T") return "胸髄 T";
+      if (region === "L") return "腰髄 L";
+      return "仙髄 S";
+    }
+
+    /**
+     * =========================================================================
+     * 3. 状態管理
+     * =========================================================================
+     */
+    const MATCH_COURSES = [
+      { id: "landmark12", label: "初級：鉄板ランドマーク12選", sub: "C6〜C8・T4/6/10/12・L3〜S1・S4-5（12問）" },
+      { id: "cervical",   label: "ASIA 28：頸髄・上肢（C2〜T2）", sub: "後頭部・肩・肘・手指・腋窩（8点）" },
+      { id: "thoracic",   label: "ASIA 28：胸髄・体幹（T3〜T12）", sub: "第3肋間〜鼠径靭帯の中点（10点）" },
+      { id: "lumbosacral",label: "ASIA 28：腰仙髄・下肢（L1〜S4-5）", sub: "大腿・膝・足部・膝窩・肛門周囲（10点）" },
+      { id: "random10",   label: "ASIA 28：全身ランダム10問", sub: "全28キーポイントからランダム出題" }
+    ];
+
+    const MAP_COURSES = [
+      { id: "map_landmark", label: "鉄板ランドマーク（前面11点）", sub: "C6〜C8・T4/6/10/12・L3〜S1", view: "front", ids: MAP_LANDMARK_FRONT_IDS },
+      { id: "map_front16",  label: "ASIA 28 前面チャレンジ（主要16点）", sub: "C3〜T2・T4/6/10/12・L3〜S1", view: "front", ids: MAP_ASIA_FRONT_16_IDS },
+      { id: "map_back4",    label: "ASIA 28 後面チャレンジ（4点）", sub: "C2・S2・S3・S4-5", view: "back", ids: MAP_ASIA_BACK_4_IDS }
+    ];
+
+    let activeTab = "match";
+    let selectedMatchCourse = "landmark12";
+    let selectedMapCourse = "map_landmark";
+    let atlasView = "front";
+    let atlasSelectedId = "T10";
+    let atlasFilter = "ALL";
+    let lastSession = null;
+
+    let timerInterval = null;
+    let startTime = 0;
+    let elapsedSec = 0;
+
+    let matchState = {
+      courseId: "landmark12",
+      isWeakMode: false,
+      playedList: [],
+      batches: [],
+      batchIndex: 0,
+      currentBatch: [],
+      selectedLeft: null,
+      selectedRight: null,
+      matchedInBatch: 0,
+      clearedTotal: 0,
+      missCount: 0,
+      combo: 0,
+      maxCombo: 0,
+      missedSet: new Set(),
+      hintTimer: null
+    };
+
+    let mapState = {
+      course: null,
+      pool: [],
+      questions: [],
+      index: 0,
+      clearedIds: new Set(),
+      missCount: 0,
+      missedSet: new Set(),
+      isLocked: false,
+      wrongId: null,
+      flashOkId: null,
+      hintTimer: null
+    };
+
+    let trickState = {
+      questions: [],
+      index: 0,
+      leftIsCorrect: false,
+      missCount: 0,
+      combo: 0,
+      maxCombo: 0,
+      missedList: [],
+      isLocked: false,
+      hintTimer: null
+    };
+
+    function showScreen(id) {
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function startTimer(displayId) {
+      stopTimer();
+      startTime = performance.now();
+      elapsedSec = 0;
+      document.getElementById(displayId).textContent = "0.0";
+      timerInterval = setInterval(() => {
+        elapsedSec = (performance.now() - startTime) / 1000;
+        document.getElementById(displayId).textContent = elapsedSec.toFixed(1);
+      }, 100);
+    }
+
+    /**
+     * =========================================================================
+     * 4. クリーンなSVG人体図ベース描画（前面／後面）
+     * =========================================================================
+     */
+    function buildBodySilhouetteSvg(view) {
+      const label = view === "front" ? "前面（Anterior）" : "後面（Posterior）";
+      const extraDetails = view === "front"
+        ? `
+          <!-- 鎖骨・乳頭・剣状突起・臍・鼠径線の薄いガイド -->
+          <path d="M 102 86 Q 130 92 158 86" fill="none" stroke="#cbd5e1" stroke-width="1.5" />
+          <circle cx="108" cy="125" r="2.2" fill="#cbd5e1" />
+          <circle cx="152" cy="125" r="2.2" fill="#cbd5e1" />
+          <line x1="124" y1="151" x2="136" y2="151" stroke="#cbd5e1" stroke-width="1.3" />
+          <circle cx="130" cy="199" r="2.6" fill="none" stroke="#cbd5e1" stroke-width="1.5" />
+          <path d="M 96 220 Q 130 242 164 220" fill="none" stroke="#e2e8f0" stroke-width="1.3" stroke-dasharray="3,2" />
+        `
+        : `
+          <!-- 後面：正中線・臀溝・膝窩の薄いガイド -->
+          <line x1="130" y1="68" x2="130" y2="224" stroke="#e2e8f0" stroke-width="1.4" stroke-dasharray="3,3" />
+          <path d="M 94 234 Q 112 242 130 228 Q 148 242 166 234" fill="none" stroke="#cbd5e1" stroke-width="1.5" />
+          <line x1="94" y1="316" x2="116" y2="316" stroke="#cbd5e1" stroke-width="1.3" />
+          <line x1="144" y1="316" x2="166" y2="316" stroke="#cbd5e1" stroke-width="1.3" />
+        `;
+
+      return `
+        <rect x="4" y="4" width="252" height="432" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2" />
+        <text x="130" y="22" text-anchor="middle" font-size="10.5" font-weight="800" fill="#64748b">${label}</text>
+
+        <!-- 頭部・頸部 -->
+        <ellipse cx="130" cy="48" rx="19" ry="22" fill="#ffffff" stroke="#94a3b8" stroke-width="2" />
+        <rect x="120" y="68" width="20" height="14" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.8" />
+
+        <!-- 胴体・左右上肢・左右下肢シルエット -->
+        <path
+          d="M 120 79
+             L 86 84
+             C 74 86, 68 95, 64 108
+             L 44 176
+             L 26 218
+             C 20 226, 22 238, 32 242
+             C 42 245, 56 238, 58 225
+             L 66 196
+             L 82 142
+             L 88 122
+             L 92 218
+             L 88 308
+             L 86 392
+             L 72 414
+             C 69 422, 82 426, 98 424
+             L 116 416
+             L 118 392
+             L 122 310
+             L 128 242
+             L 132 242
+             L 138 310
+             L 142 392
+             L 144 416
+             L 162 424
+             C 178 426, 191 422, 188 414
+             L 174 392
+             L 172 308
+             L 168 218
+             L 172 122
+             L 178 142
+             L 194 196
+             L 202 225
+             C 204 238, 218 245, 228 242
+             C 238 238, 240 226, 234 218
+             L 216 176
+             L 196 108
+             C 192 95, 186 86, 174 84
+             L 140 79 Z"
+          fill="#ffffff"
+          stroke="#94a3b8"
+          stroke-width="2"
+          stroke-linejoin="round"
+        />
+        ${extraDetails}
+      `;
+    }
+
+    /**
+     * =========================================================================
+     * 5. トップ画面 & ASIA 28図鑑描画
+     * =========================================================================
+     */
+    function renderStartScreen() {
+      document.getElementById("tabMatchBtn").classList.toggle("active", activeTab === "match");
+      document.getElementById("tabMapBtn").classList.toggle("active", activeTab === "map");
+      document.getElementById("tabTrickBtn").classList.toggle("active", activeTab === "trick");
+      document.getElementById("tabAtlasBtn").classList.toggle("active", activeTab === "atlas");
+
+      document.getElementById("panelMatch").classList.toggle("active", activeTab === "match");
+      document.getElementById("panelMap").classList.toggle("active", activeTab === "map");
+      document.getElementById("panelTrick").classList.toggle("active", activeTab === "trick");
+      document.getElementById("panelAtlas").classList.toggle("active", activeTab === "atlas");
+
+      const st = loadStorage();
+
+      // タブ①：マッチングコース描画
+      const matchListEl = document.getElementById("matchCourseList");
+      matchListEl.innerHTML = "";
+      MATCH_COURSES.forEach(c => {
+        const rec = st.records[`match_${c.id}`];
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "select-btn" + (selectedMatchCourse === c.id ? " selected" : "");
+        btn.innerHTML = `
+          <div class="select-btn-left">
+            <span>${c.label}</span>
+            <span class="sub">${c.sub}</span>
+          </div>
+          <span class="record-pill ${rec ? "has-record" : ""}">
+            ${rec ? `<span class="mini-rank rank-${rec.bestRank}">${rec.bestRank}</span><span>${rec.bestTime.toFixed(1)}秒</span>` : "未挑戦"}
+          </span>
+        `;
+        btn.onclick = () => {
+          playSound("tap");
+          selectedMatchCourse = c.id;
+          renderStartScreen();
+        };
+        matchListEl.appendChild(btn);
+      });
+
+      const weakIds = getWeakIds();
+      const weakBtn = document.getElementById("weakMatchBtn");
+      if (weakIds.length > 0) {
+        weakBtn.style.display = "block";
+        document.getElementById("weakMatchCount").textContent = String(weakIds.length);
+      } else {
+        weakBtn.style.display = "none";
+      }
+
+      const mRec = st.records[`match_${selectedMatchCourse}`];
+      document.getElementById("matchBestText").textContent = mRec
+        ? `選択中コース最高記録：ランク ${mRec.bestRank} ／ ${mRec.bestTime.toFixed(1)}秒`
+        : "まだクリア記録がありません";
+
+      // タブ②：人体マップコース描画
+      const mapListEl = document.getElementById("mapCourseList");
+      mapListEl.innerHTML = "";
+      MAP_COURSES.forEach(c => {
+        const rec = st.records[`map_${c.id}`];
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "select-btn" + (selectedMapCourse === c.id ? " selected" : "");
+        btn.innerHTML = `
+          <div class="select-btn-left">
+            <span>${c.label}</span>
+            <span class="sub">${c.sub}</span>
+          </div>
+          <span class="record-pill ${rec ? "has-record" : ""}">
+            ${rec ? `<span class="mini-rank rank-${rec.bestRank}">${rec.bestRank}</span><span>${rec.bestTime.toFixed(1)}秒</span>` : "未挑戦"}
+          </span>
+        `;
+        btn.onclick = () => {
+          playSound("tap");
+          selectedMapCourse = c.id;
+          renderStartScreen();
+        };
+        mapListEl.appendChild(btn);
+      });
+
+      const mapRec = st.records[`map_${selectedMapCourse}`];
+      document.getElementById("mapBestText").textContent = mapRec
+        ? `選択中コース最高記録：ランク ${mapRec.bestRank} ／ ${mapRec.bestTime.toFixed(1)}秒`
+        : "まだクリア記録がありません";
+
+      // タブ③：国試ひっかけ記録
+      const tRec = st.records["trick_12"];
+      document.getElementById("trickBestText").textContent = tRec
+        ? `国試ひっかけ最高記録：ランク ${tRec.bestRank} ／ ${tRec.bestTime.toFixed(1)}秒`
+        : "まだクリア記録がありません";
+
+      // タブ④：図鑑描画
+      if (activeTab === "atlas") {
+        renderAtlasSvg();
+        renderAtlasDetail();
+        renderAtlasFilterChips();
+        renderAtlasCheatList();
+      }
+    }
+
+    function renderAtlasSvg() {
+      const svg = document.getElementById("atlasSvg");
+      const points = ASIA_POINTS.filter(p => p.view === atlasView);
+
+      document.getElementById("atlasFrontBtn").classList.toggle("active", atlasView === "front");
+      document.getElementById("atlasBackBtn").classList.toggle("active", atlasView === "back");
+
+      let markersHtml = "";
+      points.forEach(p => {
+        const col = getRegionColor(p.region);
+        const isSel = p.id === atlasSelectedId;
+        markersHtml += `
+          <g class="map-marker" data-id="${p.id}">
+            ${isSel ? `<circle cx="${p.x}" cy="${p.y}" r="13" fill="${col}" class="marker-ring" />` : ""}
+            <circle cx="${p.x}" cy="${p.y}" r="${isSel ? 8.5 : 6.5}" fill="${col}" stroke="#ffffff" stroke-width="${isSel ? 2.2 : 1.5}" />
+            <text x="${p.x + 11}" y="${p.y + 3}" font-size="8.5" font-weight="900" fill="${isSel ? "#0f172a" : "#475569"}">${p.level}</text>
+          </g>
+        `;
+      });
+
+      svg.innerHTML = buildBodySilhouetteSvg(atlasView) + markersHtml;
+
+      svg.querySelectorAll(".map-marker").forEach(el => {
+        el.onclick = () => {
+          playSound("tap");
+          atlasSelectedId = el.dataset.id;
+          renderAtlasSvg();
+          renderAtlasDetail();
+        };
+      });
+    }
+
+    function renderAtlasDetail() {
+      const p = POINT_MAP[atlasSelectedId] || ASIA_POINTS[0];
+      document.getElementById("atlasDetailBox").innerHTML = `
+        <div class="atlas-detail-head">
+          <span class="atlas-detail-level">${p.level}（${p.short}）</span>
+          <span class="region-badge region-${p.region}">${getRegionName(p.region)}・${p.view === "front" ? "前面" : "後面"}</span>
+        </div>
+        <div><strong>ASIA公式キーポイント：</strong>${p.site}</div>
+        <div style="margin-top:4px; color:var(--primary-dark); font-weight:700;">💡 ${p.hint}</div>
+      `;
+    }
+
+    function renderAtlasFilterChips() {
+      const container = document.getElementById("atlasFilterChips");
+      const opts = [
+        { key: "ALL", label: "すべて (28)" },
+        { key: "C",   label: "頸髄 C (7)" },
+        { key: "T",   label: "胸髄 T (12)" },
+        { key: "L",   label: "腰髄 L (5)" },
+        { key: "S",   label: "仙髄 S (4)" }
+      ];
+      container.innerHTML = "";
+      opts.forEach(o => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "filter-chip" + (atlasFilter === o.key ? " active" : "");
+        btn.textContent = o.label;
+        btn.onclick = () => {
+          playSound("tap");
+          atlasFilter = o.key;
+          renderAtlasFilterChips();
+          renderAtlasCheatList();
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    function renderAtlasCheatList() {
+      const kw = (document.getElementById("atlasSearch").value || "").trim().toLowerCase();
+      const filtered = ASIA_POINTS.filter(p => {
+        if (atlasFilter !== "ALL" && p.region !== atlasFilter) return false;
+        if (!kw) return true;
+        const hay = `${p.level} ${p.site} ${p.short} ${p.hint}`.toLowerCase();
+        return hay.includes(kw);
+      });
+
+      document.getElementById("atlasListCount").textContent = `${filtered.length}項目`;
+      const listEl = document.getElementById("atlasCheatList");
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div style="text-align:center; padding:16px; color:var(--muted); font-size:0.82rem; font-weight:700;">該当する項目がありません</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(p => `
+        <div class="cheat-item">
+          <div class="cheat-head">
+            <span class="cheat-level">${p.level}</span>
+            <span class="region-badge region-${p.region}">${getRegionName(p.region)}・${p.view === "front" ? "前面" : "後面"}</span>
+          </div>
+          <div><strong>ASIA部位：</strong>${p.site}</div>
+          <div class="cheat-hint">💡 ${p.hint}</div>
+        </div>
+      `).join("");
+    }
+
+    /**
+     * =========================================================================
+     * 6. タブ①：⚡ マッチング（1バッチ最大5ペア）
+     * =========================================================================
+     */
+    function getMatchCoursePool(courseId) {
+      if (courseId === "landmark12") return ASIA_POINTS.filter(p => LANDMARK_12_IDS.includes(p.id));
+      if (courseId === "cervical")   return ASIA_POINTS.slice(0, 9); // C2〜T2 (9点? C2,C3,C4,C5,C6,C7,C8,T1,T2は9点→C2〜T1は8点。要件「C2〜T2・8点」に合わせT2含むか調整: C2,C3,C4,C5,C6,C7,C8,T1,T2は9点だがすべて含めると漏れがない)
+      if (courseId === "thoracic")   return ASIA_POINTS.filter(p => ["T3","T4","T5","T6","T7","T8","T9","T10","T11","T12"].includes(p.id));
+      if (courseId === "lumbosacral")return ASIA_POINTS.filter(p => ["L1","L2","L3","L4","L5","S1","S2","S3","S4-5"].includes(p.id));
+      return shuffle(ASIA_POINTS).slice(0, 10);
+    }
+
+    function startMatchGame(isWeakMode = false) {
+      playSound("tap");
+      lastSession = { tab: "match", courseId: selectedMatchCourse, isWeakMode };
+
+      let pool = [];
+      if (isWeakMode) {
+        const weakIds = getWeakIds();
+        pool = ASIA_POINTS.filter(p => weakIds.includes(p.id));
+        if (pool.length === 0) {
+          renderStartScreen();
+          return;
+        }
+      } else {
+        pool = getMatchCoursePool(selectedMatchCourse);
+      }
+
+      const shuffled = shuffle(pool);
+      const batches = [];
+      for (let i = 0; i < shuffled.length; i += 5) {
+        batches.push(shuffled.slice(i, i + 5));
+      }
+
+      if (matchState.hintTimer) clearTimeout(matchState.hintTimer);
+      matchState = {
+        courseId: selectedMatchCourse,
+        isWeakMode,
+        playedList: pool,
+        batches,
+        batchIndex: 0,
+        currentBatch: [],
+        selectedLeft: null,
+        selectedRight: null,
+        matchedInBatch: 0,
+        clearedTotal: 0,
+        missCount: 0,
+        combo: 0,
+        maxCombo: 0,
+        missedSet: new Set(),
+        hintTimer: null
+      };
+
+      document.getElementById("matchCombo").textContent = "0";
+      document.getElementById("matchHintToast").classList.remove("show");
+      showScreen("matchPlayScreen");
+      startTimer("matchTimer");
+      loadMatchBatch(0);
+    }
+
+    function loadMatchBatch(idx) {
+      matchState.batchIndex = idx;
+      matchState.currentBatch = matchState.batches[idx];
+      matchState.matchedInBatch = 0;
+      matchState.selectedLeft = null;
+      matchState.selectedRight = null;
+      updateMatchRemaining();
+      renderMatchBoard();
+    }
+
+    function updateMatchRemaining() {
+      const rem = matchState.playedList.length - matchState.clearedTotal;
+      document.getElementById("matchRemaining").textContent = String(rem);
+    }
+
+    function renderMatchBoard() {
+      const leftCol = document.getElementById("matchLeftCol");
+      const rightCol = document.getElementById("matchRightCol");
+      leftCol.innerHTML = "";
+      rightCol.innerHTML = "";
+
+      shuffle(matchState.currentBatch).forEach(p => {
+        const card = document.createElement("div");
+        card.className = "match-card";
+        card.textContent = p.level;
+        card.style.borderLeft = `5px solid ${getRegionColor(p.region)}`;
+        card.dataset.id = p.id;
+        card.onclick = () => selectMatchCard("left", card, p);
+        leftCol.appendChild(card);
+      });
+
+      shuffle(matchState.currentBatch).forEach(p => {
+        const card = document.createElement("div");
+        card.className = "match-card answer-card";
+        card.textContent = p.site;
+        card.dataset.id = p.id;
+        card.onclick = () => selectMatchCard("right", card, p);
+        rightCol.appendChild(card);
+      });
+    }
+
+    function selectMatchCard(side, el, point) {
+      if (el.classList.contains("correct")) return;
+      playSound("tap");
+
+      if (side === "left") {
+        if (matchState.selectedLeft) matchState.selectedLeft.el.classList.remove("selected");
+        matchState.selectedLeft = { el, point };
+        el.classList.add("selected");
+      } else {
+        if (matchState.selectedRight) matchState.selectedRight.el.classList.remove("selected");
+        matchState.selectedRight = { el, point };
+        el.classList.add("selected");
+      }
+
+      if (matchState.selectedLeft && matchState.selectedRight) {
+        checkMatchPair();
+      }
+    }
+
+    function checkMatchPair() {
+      const l = matchState.selectedLeft;
+      const r = matchState.selectedRight;
+      matchState.selectedLeft = null;
+      matchState.selectedRight = null;
+
+      if (l.point.id === r.point.id) {
+        playSound("ok");
+        l.el.classList.remove("selected");
+        r.el.classList.remove("selected");
+        l.el.classList.add("correct");
+        r.el.classList.add("correct");
+
+        matchState.combo++;
+        if (matchState.combo > matchState.maxCombo) matchState.maxCombo = matchState.combo;
+        document.getElementById("matchCombo").textContent = String(matchState.combo);
+
+        if (matchState.isWeakMode && !matchState.missedSet.has(l.point.id)) {
+          removeWeakId(l.point.id);
+        }
+
+        matchState.matchedInBatch++;
+        matchState.clearedTotal++;
+        updateMatchRemaining();
+
+        if (matchState.matchedInBatch === matchState.currentBatch.length) {
+          setTimeout(() => {
+            if (matchState.batchIndex + 1 < matchState.batches.length) {
+              loadMatchBatch(matchState.batchIndex + 1);
+            } else {
+              finishMatchGame();
+            }
+          }, 320);
+        }
+      } else {
+        playSound("ng");
+        matchState.missCount++;
+        matchState.combo = 0;
+        document.getElementById("matchCombo").textContent = "0";
+
+        matchState.missedSet.add(l.point.id);
+        addWeakId(l.point.id);
+
+        l.el.classList.remove("selected");
+        r.el.classList.remove("selected");
+        l.el.classList.add("wrong");
+        r.el.classList.add("wrong");
+
+        setTimeout(() => {
+          l.el.classList.remove("wrong");
+          r.el.classList.remove("wrong");
+        }, 380);
+
+        showToast("matchHintToast", `💡 ${l.point.level}（${l.point.short}）：${l.point.hint}`, matchState);
+      }
+    }
+
+    function finishMatchGame() {
+      stopTimer();
+      elapsedSec = (performance.now() - startTime) / 1000;
+      playSound("clear");
+
+      const rank = calcRank(matchState.missCount);
+      let isNewRecord = false;
+      if (!matchState.isWeakMode) {
+        isNewRecord = saveCourseRecord(`match_${matchState.courseId}`, elapsedSec, rank);
+      }
+
+      const missed = matchState.playedList.filter(p => matchState.missedSet.has(p.id));
+      renderCommonResult({
+        rank,
+        timeSec: elapsedSec,
+        misses: matchState.missCount,
+        isNewRecord,
+        thirdLabel: "最大連続",
+        thirdValue: `${matchState.maxCombo}回`,
+        reviewTitle: missed.length > 0 ? "今回ミスしたキーポイント（弱点リストに登録済み）" : "今回の結果",
+        reviewHtml: missed.length > 0
+          ? missed.map(p => `
+              <div class="review-item">
+                <div class="review-name">${p.level}（${p.short}）</div>
+                <div><strong>ASIA部位：</strong>${p.site}</div>
+                <div style="color:var(--muted);">💡 ${p.hint}</div>
+              </div>
+            `).join("")
+          : `<div class="perfect-box">🎉 ミスなしパーフェクト！この調子で次のコースも制覇しよう！</div>`
+      });
+    }
+
+    /**
+     * =========================================================================
+     * 7. タブ②：🧍 人体マップ（視覚タップクイズ）
+     * =========================================================================
+     */
+    function startMapGame() {
+      playSound("tap");
+      const course = MAP_COURSES.find(c => c.id === selectedMapCourse) || MAP_COURSES[0];
+      lastSession = { tab: "map", courseId: course.id };
+
+      const pool = course.ids.map(id => POINT_MAP[id]).filter(Boolean);
+      if (mapState.hintTimer) clearTimeout(mapState.hintTimer);
+
+      mapState = {
+        course,
+        pool,
+        questions: shuffle(pool),
+        index: 0,
+        clearedIds: new Set(),
+        missCount: 0,
+        missedSet: new Set(),
+        isLocked: false,
+        wrongId: null,
+        flashOkId: null,
+        hintTimer: null
+      };
+
+      document.getElementById("mapMiss").textContent = "0";
+      document.getElementById("mapHintToast").classList.remove("show", "ok-toast");
+      showScreen("mapPlayScreen");
+      startTimer("mapTimer");
+      renderMapQuiz();
+    }
+
+    function renderMapQuiz() {
+      const q = mapState.questions[mapState.index];
+      document.getElementById("mapProgress").textContent = `${mapState.index + 1} / ${mapState.questions.length}`;
+      document.getElementById("mapTargetText").textContent = `${q.level} はどこ？`;
+
+      const svg = document.getElementById("quizMapSvg");
+      let markersHtml = "";
+
+      mapState.pool.forEach(p => {
+        const isCleared = mapState.clearedIds.has(p.id);
+        const isOk = mapState.flashOkId === p.id;
+        const isWrong = mapState.wrongId === p.id;
+
+        let fill = "#2563eb";
+        let r = 8.5;
+        if (isOk) {
+          fill = "#16a34a";
+          r = 11;
+        } else if (isWrong) {
+          fill = "#dc2626";
+          r = 10;
+        } else if (isCleared) {
+          fill = "#94a3b8";
+          r = 6;
+        }
+
+        markersHtml += `
+          <g class="map-marker" data-id="${p.id}">
+            <circle cx="${p.x}" cy="${p.y}" r="14" fill="transparent" />
+            ${isOk ? `<circle cx="${p.x}" cy="${p.y}" r="15" fill="#16a34a" opacity="0.28" />` : ""}
+            <circle cx="${p.x}" cy="${p.y}" r="${r}" fill="${fill}" stroke="#ffffff" stroke-width="2" />
+            ${(isCleared || isOk) ? `<text x="${p.x + 11}" y="${p.y + 3}" font-size="8.5" font-weight="900" fill="${isOk ? "#15803d" : "#64748b"}">${p.level}</text>` : ""}
+          </g>
+        `;
+      });
+
+      svg.innerHTML = buildBodySilhouetteSvg(mapState.course.view) + markersHtml;
+
+      svg.querySelectorAll(".map-marker").forEach(el => {
+        el.onclick = () => onTapMapMarker(el.dataset.id);
+      });
+    }
+
+    function onTapMapMarker(tappedId) {
+      if (mapState.isLocked) return;
+      const target = mapState.questions[mapState.index];
+
+      if (tappedId === target.id) {
+        mapState.isLocked = true;
+        playSound("ok");
+        mapState.flashOkId = target.id;
+        mapState.wrongId = null;
+        mapState.clearedIds.add(target.id);
+        renderMapQuiz();
+
+        const toast = document.getElementById("mapHintToast");
+        toast.textContent = `⭕ 正解！ ${target.level} ＝ ${target.site}`;
+        toast.className = "hint-toast show ok-toast";
+
+        setTimeout(() => {
+          mapState.flashOkId = null;
+          mapState.index++;
+          if (mapState.index >= mapState.questions.length) {
+            finishMapGame();
+          } else {
+            mapState.isLocked = false;
+            renderMapQuiz();
+          }
+        }, 550);
+      } else {
+        playSound("ng");
+        mapState.missCount++;
+        mapState.missedSet.add(target.id);
+        addWeakId(target.id);
+        mapState.wrongId = tappedId;
+        document.getElementById("mapMiss").textContent = String(mapState.missCount);
+        renderMapQuiz();
+
+        const tappedPt = POINT_MAP[tappedId];
+        const toast = document.getElementById("mapHintToast");
+        toast.className = "hint-toast show";
+        toast.textContent = `❌ そこは ${tappedPt.level}（${tappedPt.short}）！ ${target.level} のヒント：${target.hint}`;
+
+        setTimeout(() => {
+          mapState.wrongId = null;
+          renderMapQuiz();
+        }, 420);
+      }
+    }
+
+    function finishMapGame() {
+      stopTimer();
+      elapsedSec = (performance.now() - startTime) / 1000;
+      playSound("clear");
+
+      const rank = calcRank(mapState.missCount);
+      const isNewRecord = saveCourseRecord(`map_${mapState.course.id}`, elapsedSec, rank);
+      const missed = mapState.pool.filter(p => mapState.missedSet.has(p.id));
+
+      renderCommonResult({
+        rank,
+        timeSec: elapsedSec,
+        misses: mapState.missCount,
+        isNewRecord,
+        thirdLabel: "コース",
+        thirdValue: mapState.course.view === "front" ? "前面マップ" : "後面マップ",
+        reviewTitle: missed.length > 0 ? "今回ミスした位置（弱点リストに登録済み）" : "今回の結果",
+        reviewHtml: missed.length > 0
+          ? missed.map(p => `
+              <div class="review-item">
+                <div class="review-name">${p.level}（${p.short}）</div>
+                <div><strong>ASIA部位：</strong>${p.site}</div>
+                <div style="color:var(--muted);">💡 ${p.hint}</div>
+              </div>
+            `).join("")
+          : `<div class="perfect-box">🎉 ミスなしパーフェクト！身体上のキーポイントが正確にイメージできています！</div>`
+      });
+    }
+
+    /**
+     * =========================================================================
+     * 8. タブ③：🎯 国試ひっかけ（全12問・2択仕分け）
+     * =========================================================================
+     */
+    function startTrickGame() {
+      playSound("tap");
+      lastSession = { tab: "trick" };
+
+      if (trickState.hintTimer) clearTimeout(trickState.hintTimer);
+      trickState = {
+        questions: shuffle(TRICK_QUESTIONS),
+        index: 0,
+        leftIsCorrect: false,
+        missCount: 0,
+        combo: 0,
+        maxCombo: 0,
+        missedList: [],
+        isLocked: false,
+        hintTimer: null
+      };
+
+      document.getElementById("trickCombo").textContent = "0";
+      document.getElementById("trickHintToast").classList.remove("show");
+      showScreen("trickPlayScreen");
+      startTimer("trickTimer");
+      renderTrickQuestion();
+    }
+
+    function renderTrickQuestion() {
+      const q = trickState.questions[trickState.index];
+      const total = trickState.questions.length;
+
+      document.getElementById("trickRemain").textContent = `${total - trickState.index}/${total}`;
+      document.getElementById("trickCatPill").textContent = q.category;
+      document.getElementById("trickPromptText").textContent = q.text;
+      document.getElementById("trickPromptCard").classList.remove("flash-ok", "flash-ng");
+
+      trickState.leftIsCorrect = Math.random() < 0.5;
+      document.getElementById("trickBtnLeftMain").textContent = trickState.leftIsCorrect ? q.correct : q.wrong;
+      document.getElementById("trickBtnRightMain").textContent = trickState.leftIsCorrect ? q.wrong : q.correct;
+    }
+
+    function handleTrickAnswer(side) {
+      if (trickState.isLocked) return;
+      trickState.isLocked = true;
+
+      const q = trickState.questions[trickState.index];
+      const isCorrect =
+        (side === "left" && trickState.leftIsCorrect) ||
+        (side === "right" && !trickState.leftIsCorrect);
+
+      const card = document.getElementById("trickPromptCard");
+
+      if (isCorrect) {
+        playSound("ok");
+        card.classList.add("flash-ok");
+        trickState.combo++;
+        if (trickState.combo > trickState.maxCombo) trickState.maxCombo = trickState.combo;
+        document.getElementById("trickCombo").textContent = String(trickState.combo);
+
+        setTimeout(advanceTrickQuestion, 220);
+      } else {
+        playSound("ng");
+        card.classList.add("flash-ng");
+        trickState.missCount++;
+        trickState.combo = 0;
+        document.getElementById("trickCombo").textContent = "0";
+        trickState.missedList.push(q);
+
+        showToast("trickHintToast", `💡 正解は【${q.correct}】！${q.hint}`, trickState);
+        setTimeout(advanceTrickQuestion, 460);
+      }
+    }
+
+    function advanceTrickQuestion() {
+      trickState.index++;
+      if (trickState.index >= trickState.questions.length) {
+        finishTrickGame();
+      } else {
+        renderTrickQuestion();
+        trickState.isLocked = false;
+      }
+    }
+
+    function finishTrickGame() {
+      stopTimer();
+      elapsedSec = (performance.now() - startTime) / 1000;
+      playSound("clear");
+
+      const rank = calcRank(trickState.missCount);
+      const isNewRecord = saveCourseRecord("trick_12", elapsedSec, rank);
+
+      renderCommonResult({
+        rank,
+        timeSec: elapsedSec,
+        misses: trickState.missCount,
+        isNewRecord,
+        thirdLabel: "最大連続",
+        thirdValue: `${trickState.maxCombo}回`,
+        reviewTitle: trickState.missedList.length > 0 ? "今回ミスした国試ひっかけ問題" : "今回の結果",
+        reviewHtml: trickState.missedList.length > 0
+          ? trickState.missedList.map(q => `
+              <div class="review-item">
+                <div class="review-name">【${q.category}】${q.text}</div>
+                <div><strong>正解：</strong>${q.correct}</div>
+                <div style="color:var(--muted);">💡 ${q.hint}</div>
+              </div>
+            `).join("")
+          : `<div class="perfect-box">🎉 全12問パーフェクト！国試のひっかけポイントも完璧です！</div>`
+      });
+    }
+
+    /**
+     * =========================================================================
+     * 9. トースト & 共通リザルト画面
+     * =========================================================================
+     */
+    function showToast(elId, text, stateObj) {
+      const toast = document.getElementById(elId);
+      toast.textContent = text;
+      toast.className = "hint-toast show";
+      if (stateObj.hintTimer) clearTimeout(stateObj.hintTimer);
+      stateObj.hintTimer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 3600);
+    }
+
+    function renderCommonResult({ rank, timeSec, misses, isNewRecord, thirdLabel, thirdValue, reviewTitle, reviewHtml }) {
+      const subText = rank === "S"
+        ? "パーフェクト！デルマトームとASIA 28キーポイントがバッチリ定着しています！"
+        : (rank === "A" ? "素晴らしい！あと少しでノーミスSランクです！" : "粘り強くクリア！ミスした項目を確認してリベンジしよう！");
+
+      document.getElementById("newRecordBadge").style.display = isNewRecord ? "inline-block" : "none";
+      const rankEl = document.getElementById("rankBadge");
+      rankEl.textContent = rank;
+      rankEl.className = `rank-badge ${rank}`;
+
+      document.getElementById("resultSub").textContent = subText;
+      document.getElementById("finalTime").textContent = `${timeSec.toFixed(1)}秒`;
+      document.getElementById("finalMiss").textContent = `${misses}回`;
+      document.getElementById("finalThirdLabel").textContent = thirdLabel;
+      document.getElementById("finalThirdValue").textContent = thirdValue;
+
+      const topic = GROUP_TOPICS[Math.floor(Math.random() * GROUP_TOPICS.length)];
+      document.getElementById("topicTarget").textContent = topic.title;
+      const ansEl = document.getElementById("topicAnswer");
+      ansEl.classList.remove("open");
+      ansEl.innerHTML = topic.answer;
+
+      document.getElementById("reviewSectionTitle").textContent = reviewTitle;
+      document.getElementById("reviewList").innerHTML = reviewHtml;
+
+      showScreen("resultScreen");
+    }
+
+    /**
+     * =========================================================================
+     * 10. イベントリスナー登録・初期化
+     * =========================================================================
+     */
+    document.getElementById("soundToggle").onclick = (e) => {
+      soundOn = !soundOn;
+      e.target.textContent = soundOn ? "🔊 音 ON" : "🔇 音 OFF";
+      if (soundOn) playSound("tap");
+    };
+
+    // 4タブ切替
+    document.getElementById("tabMatchBtn").onclick = () => { playSound("tap"); activeTab = "match"; renderStartScreen(); };
+    document.getElementById("tabMapBtn").onclick = () => { playSound("tap"); activeTab = "map"; renderStartScreen(); };
+    document.getElementById("tabTrickBtn").onclick = () => { playSound("tap"); activeTab = "trick"; renderStartScreen(); };
+    document.getElementById("tabAtlasBtn").onclick = () => { playSound("tap"); activeTab = "atlas"; renderStartScreen(); };
+
+    // スタートボタン
+    document.getElementById("startMatchBtn").onclick = () => startMatchGame(false);
+    document.getElementById("weakMatchBtn").onclick = () => startMatchGame(true);
+    document.getElementById("startMapBtn").onclick = startMapGame;
+    document.getElementById("startTrickBtn").onclick = startTrickGame;
+
+    // タブ③：2択ボタン＋キーボード左右キー操作
+    document.getElementById("trickBtnLeft").onclick = () => handleTrickAnswer("left");
+    document.getElementById("trickBtnRight").onclick = () => handleTrickAnswer("right");
+    document.addEventListener("keydown", (e) => {
+      if (!document.getElementById("trickPlayScreen").classList.contains("active")) return;
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        handleTrickAnswer("left");
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        handleTrickAnswer("right");
+      }
+    });
+
+    // タブ④：図鑑前面／後面切替＆検索
+    document.getElementById("atlasFrontBtn").onclick = () => {
+      playSound("tap");
+      atlasView = "front";
+      if (POINT_MAP[atlasSelectedId].view !== "front") atlasSelectedId = "T10";
+      renderAtlasSvg();
+      renderAtlasDetail();
+    };
+    document.getElementById("atlasBackBtn").onclick = () => {
+      playSound("tap");
+      atlasView = "back";
+      if (POINT_MAP[atlasSelectedId].view !== "back") atlasSelectedId = "S4-5";
+      renderAtlasSvg();
+      renderAtlasDetail();
+    };
+    document.getElementById("atlasSearch").addEventListener("input", renderAtlasCheatList);
+
+    // 戻る・リトライ・解説開閉
+    const backHome = () => {
+      stopTimer();
+      playSound("tap");
+      renderStartScreen();
+      showScreen("startScreen");
+    };
+    document.getElementById("quitMatchBtn").onclick = backHome;
+    document.getElementById("quitMapBtn").onclick = backHome;
+    document.getElementById("quitTrickBtn").onclick = backHome;
+    document.getElementById("backHomeBtn").onclick = backHome;
+
+    document.getElementById("toggleTopicAnswer").onclick = () => {
+      playSound("tap");
+      document.getElementById("topicAnswer").classList.toggle("open");
+    };
+
+    document.getElementById("retryBtn").onclick = () => {
+      if (!lastSession) {
+        backHome();
+        return;
+      }
+      if (lastSession.tab === "match") {
+        if (lastSession.isWeakMode && getWeakIds().length === 0) {
+          backHome();
+          return;
+        }
+        selectedMatchCourse = lastSession.courseId;
+        startMatchGame(lastSession.isWeakMode);
+      } else if (lastSession.tab === "map") {
+        selectedMapCourse = lastSession.courseId;
+        startMapGame();
+      } else {
+        startTrickGame();
+      }
+    };
+
+    // 初期描画
+    renderStartScreen();
+  </script>
+</body>
+</html>
